@@ -1,0 +1,16 @@
+{
+  "name": "verdict-protocol",
+  "version": "1.0.0",
+  "description": "Permissionless prediction market for real financial events on Base L2.",
+  "scripts": {
+    "dev": "serve src --port 3000",
+    "build": "echo 'Next.js migration in progress'",
+    "test": "jest"
+  },
+  "keywords": ["defi", "prediction-market", "base-l2", "web3", "solidity"],
+  "author": "VERDICT Protocol",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

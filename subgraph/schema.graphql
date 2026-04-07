@@ -1,0 +1,50 @@
+# VERDICT Protocol — The Graph Schema
+
+type Market @entity {
+  id:             ID!           # Contract address
+  question:       String!
+  creator:        Bytes!
+  oracle:         Bytes!
+  resolutionTime: BigInt!
+  targetPrice:    BigInt!
+  status:         String!       # OPEN | RESOLVED | DISPUTED | CANCELLED
+  result:         String        # YES | NO | null
+  totalYes:       BigInt!
+  totalNo:        BigInt!
+  totalPool:      BigInt!
+  createdAt:      BigInt!
+  resolvedAt:     BigInt
+  verdicts:       [Verdict!]!   @derivedFrom(field: "market")
+}
+
+type Verdict @entity {
+  id:        ID!                # txHash-logIndex
+  market:    Market!
+  user:      User!
+  side:      String!            # YES | NO
+  amount:    BigInt!
+  timestamp: BigInt!
+  claimed:   Boolean!
+  reward:    BigInt
+}
+
+type User @entity {
+  id:              ID!          # Wallet address
+  totalVerdicts:   Int!
+  correctVerdicts: Int!
+  accuracyBps:     Int!         # e.g. 7940 = 79.40%
+  totalBurned:     BigInt!
+  totalEarned:     BigInt!
+  reputationRank:  String       # ORACLE | ANALYST | ROOKIE
+  verdicts:        [Verdict!]!  @derivedFrom(field: "user")
+}
+
+type ProtocolMetric @entity {
+  id:            ID!            # "global"
+  totalMarkets:  Int!
+  totalVerdicts: Int!
+  totalBurned:   BigInt!
+  totalMinted:   BigInt!
+  verdSupply:    BigInt!
+  lastUpdated:   BigInt!
+}

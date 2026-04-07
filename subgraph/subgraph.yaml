@@ -1,0 +1,53 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+
+dataSources:
+  - kind: ethereum
+    name: MarketFactory
+    network: base
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: MarketFactory
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Market
+        - ProtocolMetric
+      abis:
+        - name: MarketFactory
+          file: ./abis/MarketFactory.json
+      eventHandlers:
+        - event: MarketCreated(indexed address,indexed address,string,uint256,address)
+          handler: handleMarketCreated
+      file: ./src/mappings.ts
+
+templates:
+  - kind: ethereum
+    name: PredictionMarket
+    network: base
+    source:
+      abi: PredictionMarket
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Market
+        - Verdict
+        - User
+        - ProtocolMetric
+      abis:
+        - name: PredictionMarket
+          file: ./abis/PredictionMarket.json
+      eventHandlers:
+        - event: VerdictPlaced(indexed address,uint8,uint256)
+          handler: handleVerdictPlaced
+        - event: MarketResolved(uint8,uint256)
+          handler: handleMarketResolved
+        - event: RewardClaimed(indexed address,uint256,uint256)
+          handler: handleRewardClaimed
+      file: ./src/mappings.ts
